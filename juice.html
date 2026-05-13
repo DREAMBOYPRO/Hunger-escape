@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hunger Escape - Juices</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ---------- COMMON BACKGROUND (same across all pages) ---------- */
+    body {
+      background: #0a0f1e;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 165, 0, 0.08) 0%, transparent 50%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.01) 0px,
+          rgba(255, 255, 255, 0.01) 2px,
+          transparent 2px,
+          transparent 8px
+        ),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 165, 0, 0.02) 0px,
+          rgba(255, 165, 0, 0.02) 1px,
+          transparent 1px,
+          transparent 12px
+        );
+      color: #eef2ff;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Arial', sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+    }
+
+    /* Animated floating food icons (background) */
+    body::before {
+      content: "🧃🍊🍋🍎🥕🍉🍍🥤";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      font-size: 90px;
+      opacity: 0.03;
+      pointer-events: none;
+      white-space: pre;
+      word-break: break-all;
+      line-height: 1.2;
+      z-index: 0;
+      animation: floatBg 60s linear infinite;
+    }
+
+    @keyframes floatBg {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(-5%, -5%) rotate(2deg); }
+    }
+
+    /* main container - glass effect */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(18, 25, 45, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 165, 0, 0.25);
+      transition: all 0.2s;
+    }
+
+    /* navigation */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 165, 0, 0.4);
+    }
+
+    nav a {
+      color: #ffd966;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      background: rgba(0,0,0,0.2);
+      transition: all 0.2s ease;
+      font-size: 1rem;
+    }
+
+    nav a:hover {
+      color: #ffb347;
+      background: rgba(255, 165, 0, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* headings */
+    h1 {
+      color: #ffa500;
+      text-align: center;
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .intro-text {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: #ffd966;
+      background: rgba(0,0,0,0.3);
+      display: inline-block;
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 2rem;
+    }
+
+    /* recipe grid */
+    .recipes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .recipes a {
+      display: block;
+      background: rgba(255, 165, 0, 0.1);
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      color: #ffd966;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      border-left: 3px solid #ffa500;
+    }
+
+    .recipes a:hover {
+      background: rgba(255, 165, 0, 0.25);
+      color: #ffb347;
+      transform: translateX(5px);
+      border-left-width: 6px;
+    }
+
+    /* footer */
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      opacity: 0.7;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+    }
+
+    /* responsive */
+    @media (max-width: 760px) {
+      body { padding: 1rem; font-size: 16px; }
+      .container { padding: 1.2rem; }
+      h1 { font-size: 2.2rem; }
+      nav a { font-size: 0.8rem; padding: 0.3rem 0.7rem; }
+      body::before { font-size: 50px; opacity: 0.02; }
+      .recipes { grid-template-columns: 1fr; }
+      .recipes a { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="snacks.html">SNACKS</a>
+    <a href="desserts.html">DESSERTS</a>
+    <a href="shakes.html">SHAKES</a>
+    <a href="juice.html">JUICES</a>
+    <a href="Beverages.html">BEVERAGES</a>
+    <a href="Ratings.html">RATINGS</a>
+    <a href="FAQ.html">FAQ</a>
+    <a href="About us.html">ABOUT US</a>
+  </nav>
+
+  <h1>Juices 🧃</h1>
+  <div class="intro-text">🍹 Fresh, healthy, and perfect for hostel life 🍹</div>
+
+  <div class="recipes">
+    <a href="orange juice.html">• Orange Juice</a>
+    <a href="apple juice.html">• Apple Juice</a>
+    <a href="carrot juice.html">• Carrot Juice</a>
+    <a href="watermelon juice.html">• Watermelon Juice</a>
+    <a href="lemon juice.html">• Lemon Juice</a>
+    <a href="pineapple juice.html">• Pineapple Juice</a>
+    <a href="mosambi juice.html">• Mosambi Juice (Sweet Lime)</a>
+    <a href="beetroot juice.html">• Beetroot Juice</a>
+    <a href="mixed fruit juice.html">• Mixed Fruit Juice</a>
+    <a href="pomegranate juice.html">• Pomegranate Juice</a>
+    <a href="Mango juice.html">• Mango Juice</a>
+  </div>
+
+  <div class="footer-note">
+    🍽️ Hunger Escape — recipes that rescue you from hostel hunger
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hunger Escape - Pineapple Juice</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ---------- COMMON BACKGROUND (same across all pages) ---------- */
+    body {
+      background: #0a0f1e;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 165, 0, 0.08) 0%, transparent 50%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.01) 0px,
+          rgba(255, 255, 255, 0.01) 2px,
+          transparent 2px,
+          transparent 8px
+        ),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 165, 0, 0.02) 0px,
+          rgba(255, 165, 0, 0.02) 1px,
+          transparent 1px,
+          transparent 12px
+        );
+      color: #eef2ff;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Arial', sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+    }
+
+    /* Animated floating food icons (background) */
+    body::before {
+      content: "🍍🧃🍍🍍🧃🍍🍍🧃";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      font-size: 90px;
+      opacity: 0.03;
+      pointer-events: none;
+      white-space: pre;
+      word-break: break-all;
+      line-height: 1.2;
+      z-index: 0;
+      animation: floatBg 60s linear infinite;
+    }
+
+    @keyframes floatBg {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(-5%, -5%) rotate(2deg); }
+    }
+
+    /* main container - glass effect */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(18, 25, 45, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 165, 0, 0.25);
+      transition: all 0.2s;
+    }
+
+    /* navigation */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 165, 0, 0.4);
+    }
+
+    nav a {
+      color: #ffd966;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      background: rgba(0,0,0,0.2);
+      transition: all 0.2s ease;
+      font-size: 1rem;
+    }
+
+    nav a:hover {
+      color: #ffb347;
+      background: rgba(255, 165, 0, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* headings */
+    h1 {
+      color: #ffa500;
+      text-align: center;
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    /* two-column layout */
+    .content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+
+    .text {
+      flex: 2;
+      min-width: 240px;
+    }
+
+    .right-img {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    .right-img img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 28px;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255, 165, 0, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .right-img img:hover {
+      transform: scale(1.02);
+      border-color: #ffa500;
+    }
+
+    /* lists */
+    ul {
+      list-style: none;
+    }
+
+    li {
+      margin-bottom: 0.7rem;
+      padding-left: 1.8rem;
+      position: relative;
+      font-size: 1.05rem;
+    }
+
+    .ingredients-list li::before {
+      content: "🍍";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .steps-list li::before {
+      content: "🔪";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .tips-list li::before {
+      content: "✨";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .section-title {
+      color: #ffb347 !important;
+      font-size: 1.4rem;
+      display: inline-block;
+      margin: 1rem 0 0.5rem 0;
+      border-left: 4px solid #ffa500;
+      padding-left: 12px;
+    }
+
+    .section {
+      margin-top: 1.2rem;
+    }
+
+    /* back button */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 165, 0, 0.15);
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      color: #ffa500;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 0.5rem;
+      transition: all 0.2s;
+      border: 1px solid rgba(255, 165, 0, 0.3);
+    }
+
+    .back-link:hover {
+      background: #ffa500;
+      color: #0a0f1e;
+      transform: translateX(-4px);
+    }
+
+    /* footer */
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      opacity: 0.7;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+    }
+
+    /* responsive */
+    @media (max-width: 760px) {
+      body { padding: 1rem; font-size: 16px; }
+      .container { padding: 1.2rem; }
+      h1 { font-size: 2.2rem; }
+      nav a { font-size: 0.8rem; padding: 0.3rem 0.7rem; }
+      body::before { font-size: 50px; opacity: 0.02; }
+      .content { flex-direction: column; }
+      .right-img { text-align: center; }
+      .section-title { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="snacks.html">SNACKS</a>
+    <a href="desserts.html">DESSERTS</a>
+    <a href="shakes.html">SHAKES</a>
+    <a href="juice.html">JUICES</a>
+    <a href="beverages.html">BEVERAGES</a>
+  </nav>
+
+  <h1>Pineapple Juice 🍍🧃</h1>
+
+  <div class="content">
+    <div class="text">
+      <div class="section">
+        <span class="section-title">🍍 Ingredients</span>
+        <ul class="ingredients-list">
+          <li>2 cups fresh pineapple chunks (ripe & sweet)</li>
+          <li>1/2 cup cold water (adjust for desired thickness)</li>
+          <li>1 tbsp honey or sugar (optional)</li>
+          <li>1/2 tsp lemon juice (optional, for brightness)</li>
+          <li>Ice cubes (optional)</li>
+          <li>Fresh mint for garnish</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <span class="section-title">🧃 Steps</span>
+        <ul class="steps-list">
+          <li>Peel and core the pineapple. Cut into small chunks.</li>
+          <li>Add pineapple chunks and water to a blender.</li>
+          <li>Blend on high speed until completely smooth.</li>
+          <li>For a pulp-free juice, strain through a fine sieve or muslin cloth.</li>
+          <li>Add honey/sugar and lemon juice if desired. Stir well.</li>
+          <li>Pour into a glass, add ice cubes, garnish with mint, and serve chilled.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <span class="section-title">💡 Hosteller Tips</span>
+        <ul class="tips-list">
+          <li>Use canned pineapple chunks (in juice, not syrup) for a quick version.</li>
+          <li>No blender? Mash pineapple with a fork and press through a sieve.</li>
+          <li>Add a few mint leaves or a pinch of black salt for a refreshing twist.</li>
+          <li>Pineapple contains bromelain – great for digestion after heavy meals.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="right-img">
+      <img src="Pineapple juice.jpg" alt="Pineapple Juice" onerror="this.src='https://placehold.co/400x400/2c3e50/ffa500?text=Pineapple+Juice'">
+    </div>
+  </div>
+
+  <a href="juice.html" class="back-link">⬅ Back to Juices</a>
+
+  <div class="footer-note">
+    🍽️ Hunger Escape — recipes that rescue you from hostel hunger
+  </div>
+</div>
+
+</body>
+</html>
